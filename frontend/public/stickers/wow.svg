@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g5" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#8e2de2"/>
+      <stop offset="100%" stop-color="#4a00e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="url(#g5)"/>
+  <text x="100" y="85" text-anchor="middle" font-size="58">😮</text>
+  <text x="100" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#fff" font-weight="700">WOW</text>
+</svg>

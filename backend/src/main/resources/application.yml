@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: meshdrop-backend
+
+server:
+  port: 8080
+
+meshdrop:
+  room:
+    private-ttl-minutes: 60
+  websocket:
+    allowed-origins:
+      - "http://localhost:5173"
+    max-text-message-size-bytes: 65536
+    send-buffer-size-bytes: 1048576
+    send-time-limit-ms: 15000
