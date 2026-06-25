@@ -25,7 +25,6 @@ import type {
   SessionInitializedPayload,
   SocketEvent
 } from "../shared/types/realtime";
-import { formatCountdown } from "../shared/utils/format";
 
 const roomChannels = ["chat", "presence"] as const;
 const ACTIVE_ROOM_KEY = "meshdrop.active-room-id";
@@ -315,12 +314,6 @@ export function App({ themeMode, onToggleTheme }: Props) {
     }
   }, [state.initialized, activeRoom, state.rooms]);
 
-  const roomTitleMeta = useMemo(() => {
-    if (!activeRoom) return "No room selected";
-    if (activeRoom.type === "GLOBAL") return "Global room";
-    return `Expires in ${formatCountdown(activeRoom.expiresAt)}`;
-  }, [activeRoom]);
-
   return (
     <AppShell>
       <Box
@@ -331,7 +324,7 @@ export function App({ themeMode, onToggleTheme }: Props) {
           flexDirection: { xs: "column", md: "row" }
         }}
       >
-        <Box sx={{ width: { xs: "100%", md: "28%" } }}>
+        <Box sx={{ width: { xs: "100%", md: "24%" } }}>
           <RoomSidebar
             themeMode={themeMode}
             nickname={state.nickname || fallbackNickname}
@@ -361,12 +354,8 @@ export function App({ themeMode, onToggleTheme }: Props) {
           />
         </Box>
 
-        <Box sx={{ width: { xs: "100%", md: "44%" }, minHeight: { md: "95vh" }, height: { md: "95vh" } }}>
+        <Box sx={{ width: { xs: "100%", md: "59%" }, minHeight: { md: "95vh" }, height: { md: "95vh" } }}>
           <Stack spacing={1.2} sx={{ height: "100%" }}>
-            <Box sx={{ px: 1 }}>
-              <Typography variant="h5">{activeRoom?.name ?? "MeshDrop"}</Typography>
-              <Typography color="text.secondary">{roomTitleMeta}</Typography>
-            </Box>
             <Box sx={{ flex: 1, minHeight: 0 }}>
               <ChatPanel
                 room={activeRoom}
@@ -382,7 +371,7 @@ export function App({ themeMode, onToggleTheme }: Props) {
           </Stack>
         </Box>
 
-        <Box sx={{ width: { xs: "100%", md: "28%" } }}>
+        <Box sx={{ width: { xs: "100%", md: "17%" } }}>
           <Stack spacing={1.2}>
             <MembersPanel room={activeRoom} />
           </Stack>

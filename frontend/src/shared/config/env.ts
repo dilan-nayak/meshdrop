@@ -1,7 +1,9 @@
 const defaultWsUrl = (() => {
-  // Use secure websocket automatically when page is served over HTTPS.
+  // Default to same-origin websocket path.
+  // In local dev, Vite proxies /ws to the Spring backend.
+  // This is more mobile-friendly because phone needs to reach only port 5173.
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${window.location.hostname}:8080/ws`;
+  return `${protocol}//${window.location.host}/ws`;
 })();
 
 const defaultStunServers = ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"];

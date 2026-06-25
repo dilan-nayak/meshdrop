@@ -11,6 +11,7 @@ export class WsClient {
   private activeSubscriptions = new Map<string, StompSubscription>();
 
   connect(onConnected: () => void, onDisconnected: () => void) {
+    // Guard against duplicate connect calls from React effects or reconnect flows.
     if (this.client?.active) return;
     this.client = new Client({
       brokerURL: env.wsUrl,
@@ -32,6 +33,7 @@ export class WsClient {
   }
 
   disconnect() {
+    // We let STOMP close cleanly so reconnect timers and socket resources are released.
     this.client?.deactivate();
   }
 
@@ -54,6 +56,7 @@ export class WsClient {
   }
 
   onEvent(handler: Handler) {
+    // App screens register listeners here instead of talking to STOMP directly.
     this.handlers.push(handler);
     return () => {
       this.handlers = this.handlers.filter((h) => h !== handler);
@@ -61,6 +64,7 @@ export class WsClient {
   }
 
   send(destination: string, payload: object) {
+    // Centralizing publish calls makes it easier to add logging or tracing later.
     this.client?.publish({
       destination,
       body: JSON.stringify(payload)

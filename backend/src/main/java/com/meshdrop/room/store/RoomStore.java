@@ -10,7 +10,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 public class RoomStore {
-    // In-memory room map for MVP (no database).
+    // Single in-memory source for room objects.
+    // Services mutate the same Room instances stored here, which keeps the MVP simple
+    // and avoids mapper/database overhead while the app is local-only.
     private final Map<String, Room> roomsById = new ConcurrentHashMap<>();
 
     public void put(Room room) {

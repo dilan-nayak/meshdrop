@@ -16,8 +16,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     private final DestinationGuardInterceptor destinationGuardInterceptor;
     private final ClientIpHandshakeInterceptor clientIpHandshakeInterceptor;
 
-    @Value("${meshdrop.websocket.allowed-origins:http://localhost:5173}")
-    private String[] allowedOrigins;
+    @Value("${meshdrop.websocket.allowed-origin-patterns:http://localhost:5173}")
+    private String[] allowedOriginPatterns;
     @Value("${meshdrop.websocket.max-text-message-size-bytes:65536}")
     private Integer maxTextMessageSizeBytes;
     @Value("${meshdrop.websocket.send-buffer-size-bytes:1048576}")
@@ -44,8 +44,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         // Single websocket endpoint used by the frontend STOMP client.
+        // Use origin patterns so local-network devices like phones can connect too.
         registry.addEndpoint("/ws")
-            .setAllowedOrigins(allowedOrigins)
+            .setAllowedOriginPatterns(allowedOriginPatterns)
             .addInterceptors(clientIpHandshakeInterceptor);
     }
 
